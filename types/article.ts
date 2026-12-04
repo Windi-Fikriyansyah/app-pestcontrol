@@ -1,0 +1,19 @@
+export interface Article {
+  id: string;
+  title: string;
+  keywords: string[];
+  content: string;
+  images: string[]; // URLs or base64 data strings
+  status: 'draft' | 'scheduled' | 'published';
+  scheduled_at?: string | null;
+  views: number;
+  cta_clicks: number;
+  created_at: string;
+}
+
+export interface ArticleStats {
+  totalReaders: number;
+  totalCtaClicks: number;
+  conversionRate: string;
+}
+
