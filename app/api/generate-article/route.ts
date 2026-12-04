@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
   try {
-    const { action, keywords, title } = await request.json();
+    const { action, keywords, title, category } = await request.json();
     const apiKey = process.env.OPENAI_API_KEY;
+    const categoryContext = category ? ` dengan fokus kategori "${category}"` : '';
 
     // Action 1: Generate 3 Title Ideas from Keywords
     if (action === 'generate_titles') {
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
       }
 
       // Call OpenAI API
-      const prompt = `Berikan 3 ide judul artikel SEO berbahasa Indonesia tentang pest control / biosecurity berdasarkan kata kunci berikut: "${keywordList}".
+      const prompt = `Berikan 3 ide judul artikel SEO berbahasa Indonesia tentang pest control / biosecurity${categoryContext} berdasarkan kata kunci berikut: "${keywordList}".
 Format output HARUS JSON persis seperti ini:
 {
   "titles": [
@@ -111,7 +112,7 @@ Konsultasikan inspeksi komprehensif bersama tim teknisi bersertifikasi untuk mem
       }
 
       // Call OpenAI API for Full Article
-      const prompt = `Tulis sebuah artikel blog edukatif dan berbobot SEO tentang pengendalian hama dengan judul: "${selectedTitle}".
+      const prompt = `Tulis sebuah artikel blog edukatif dan berbobot SEO tentang pengendalian hama${categoryContext} dengan judul: "${selectedTitle}".
 Kata kunci yang relevan: "${keywordList}".
 
 Format penulisan artikel:

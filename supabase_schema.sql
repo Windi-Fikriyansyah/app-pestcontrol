@@ -32,6 +32,7 @@ create policy "Authenticated users can insert inspections"
 create table if not exists public.articles (
   id uuid primary key default gen_random_uuid(),
   title text not null,
+  category text default 'Residential - Edukasi & Perlindungan Hama Rumah Tinggal',
   keywords text[] default '{}',
   content text not null,
   images text[] default '{}',
@@ -67,6 +68,9 @@ grant select, insert, update, delete on table public.articles to authenticated;
 
 -- Tambahkan kolom scheduled_at jika tabel articles sudah ada sebelumnya
 alter table public.articles add column if not exists scheduled_at timestamp with time zone;
+
+-- Tambahkan kolom category jika tabel articles sudah ada sebelumnya
+alter table public.articles add column if not exists category text default 'Residential - Edukasi & Perlindungan Hama Rumah Tinggal';
 
 -- ==========================================
 -- 3. Auto-Publish Artikel Terjadwal (pg_cron - Opsional)

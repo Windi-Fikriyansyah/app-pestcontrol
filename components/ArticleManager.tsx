@@ -46,6 +46,19 @@ function formatMarkdownToHtml(text: string): string {
   return html;
 }
 
+const ARTICLE_CATEGORIES = [
+  {
+    value: 'Residential - Edukasi & Perlindungan Hama Rumah Tinggal',
+    label: 'Residential',
+    description: 'Edukasi & Perlindungan Hama Rumah Tinggal',
+  },
+  {
+    value: 'Komersial & Industri - Edukasi Hama Gedung, Restoran & Pabrik',
+    label: 'Komersial & Industri',
+    description: 'Edukasi Hama Gedung, Restoran & Pabrik',
+  },
+] as const;
+
 export default function ArticleManager() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,6 +66,7 @@ export default function ArticleManager() {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   // Form states matching user flow
+  const [category, setCategory] = useState<string>(ARTICLE_CATEGORIES[0].value);
   const [keywords, setKeywords] = useState<string[]>(['Rayap', 'Hotel', 'Furniture']);
   const [newKeywordInput, setNewKeywordInput] = useState('');
   const [titleOptions, setTitleOptions] = useState<string[]>([]);
@@ -223,6 +237,7 @@ export default function ArticleManager() {
         body: JSON.stringify({
           action: 'generate_titles',
           keywords,
+          category,
         }),
       });
       const data = await res.json();
@@ -252,6 +267,7 @@ export default function ArticleManager() {
           action: 'generate_article',
           title: selectedTitle,
           keywords,
+          category,
         }),
       });
       const data = await res.json();
@@ -372,6 +388,7 @@ export default function ArticleManager() {
     setIsSaving(true);
     const articlePayload = {
       title: selectedTitle,
+      category,
       keywords,
       content: articleContent,
       images: uploadedImages,
@@ -438,6 +455,7 @@ export default function ArticleManager() {
 
     // Reset form after save
     setEditingId(null);
+    setCategory(ARTICLE_CATEGORIES[0].value);
     setSelectedTitle('');
     setTitleOptions([]);
     setEditorHtml('');
@@ -449,6 +467,7 @@ export default function ArticleManager() {
   // Edit action from DataTable
   function handleEditClick(article: Article) {
     setEditingId(article.id);
+    setCategory(article.category || ARTICLE_CATEGORIES[0].value);
     setSelectedTitle(article.title);
     setKeywords(article.keywords || ['Rayap']);
     setEditorHtml(formatMarkdownToHtml(article.content));
@@ -528,6 +547,7 @@ export default function ArticleManager() {
                     await deleteImagesFromR2(unsavedNewImages);
                   }
                   setEditingId(null);
+                  setCategory(ARTICLE_CATEGORIES[0].value);
                   setSelectedTitle('');
                   setTitleOptions([]);
                   setEditorHtml('');
@@ -554,6 +574,44 @@ export default function ArticleManager() {
           <div className="leading-relaxed">{apiNotice}</div>
         </div>
       )}
+
+      {/* ======================================================= */}
+      {/* KATEGORI ARTIKEL */}
+      {/* ======================================================= */}
+      <div className="p-4 rounded-lg bg-[#111218] border border-zinc-800 space-y-2.5 shadow-sm">
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+            Kategori Artikel
+          </label>
+          <span className="text-[11px] text-zinc-500 font-mono">Target Segmen</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {ARTICLE_CATEGORIES.map((cat) => (
+            <label
+              key={cat.value}
+              className={`flex items-start gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${
+                category === cat.value
+                  ? 'bg-zinc-900 border-red-500/60 text-white shadow-sm'
+                  : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+              }`}
+            >
+              <input
+                type="radio"
+                name="article_category"
+                value={cat.value}
+                checked={category === cat.value}
+                onChange={() => setCategory(cat.value)}
+                className="mt-0.5 accent-red-600 cursor-pointer"
+              />
+              <div>
+                <div className="font-semibold text-zinc-100">{cat.label}</div>
+                <div className="text-[11px] text-zinc-400 mt-0.5">{cat.description}</div>
+              </div>
+            </label>
+          ))}
+        </div>
+      </div>
 
       {/* ======================================================= */}
       {/* STEP 1: MASUKAN KATA KUNCI */}
@@ -985,7 +1043,12 @@ export default function ArticleManager() {
                     {/* Title & keywords */}
                     <td className="py-3.5 px-4">
                       <div className="font-medium text-zinc-200 line-clamp-1">{item.title}</div>
-                      <div className="flex items-center gap-1.5 mt-1">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                        {item.category && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-red-950/50 text-red-300 border border-red-800/50">
+                            {item.category.split(' - ')[0]}
+                          </span>
+                        )}
                         {item.keywords?.map((k, i) => (
                           <span
                             key={i}

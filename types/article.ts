@@ -1,6 +1,7 @@
 export interface Article {
   id: string;
   title: string;
+  category?: string;
   keywords: string[];
   content: string;
   images: string[]; // URLs or base64 data strings
