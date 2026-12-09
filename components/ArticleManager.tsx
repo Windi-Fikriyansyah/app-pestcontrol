@@ -67,6 +67,9 @@ export default function ArticleManager() {
 
   // Form states matching user flow
   const [category, setCategory] = useState<string>(ARTICLE_CATEGORIES[0].value);
+  const [isPopular, setIsPopular] = useState<boolean>(false);
+  const [isTop, setIsTop] = useState<boolean>(false);
+  const [isTrending, setIsTrending] = useState<boolean>(false);
   const [keywords, setKeywords] = useState<string[]>(['Rayap', 'Hotel', 'Furniture']);
   const [newKeywordInput, setNewKeywordInput] = useState('');
   const [titleOptions, setTitleOptions] = useState<string[]>([]);
@@ -394,6 +397,9 @@ export default function ArticleManager() {
       images: uploadedImages,
       status: statusToSave,
       scheduled_at: statusToSave === 'scheduled' ? customScheduledAt : null,
+      is_popular: isPopular,
+      is_top: isTop,
+      is_trending: isTrending,
     };
 
     if (isConfigured) {
@@ -456,6 +462,9 @@ export default function ArticleManager() {
     // Reset form after save
     setEditingId(null);
     setCategory(ARTICLE_CATEGORIES[0].value);
+    setIsPopular(false);
+    setIsTop(false);
+    setIsTrending(false);
     setSelectedTitle('');
     setTitleOptions([]);
     setEditorHtml('');
@@ -468,6 +477,9 @@ export default function ArticleManager() {
   function handleEditClick(article: Article) {
     setEditingId(article.id);
     setCategory(article.category || ARTICLE_CATEGORIES[0].value);
+    setIsPopular(Boolean(article.is_popular));
+    setIsTop(Boolean(article.is_top));
+    setIsTrending(Boolean(article.is_trending));
     setSelectedTitle(article.title);
     setKeywords(article.keywords || ['Rayap']);
     setEditorHtml(formatMarkdownToHtml(article.content));
@@ -548,6 +560,9 @@ export default function ArticleManager() {
                   }
                   setEditingId(null);
                   setCategory(ARTICLE_CATEGORIES[0].value);
+                  setIsPopular(false);
+                  setIsTop(false);
+                  setIsTrending(false);
                   setSelectedTitle('');
                   setTitleOptions([]);
                   setEditorHtml('');
@@ -590,11 +605,10 @@ export default function ArticleManager() {
           {ARTICLE_CATEGORIES.map((cat) => (
             <label
               key={cat.value}
-              className={`flex items-start gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${
-                category === cat.value
-                  ? 'bg-zinc-900 border-red-500/60 text-white shadow-sm'
-                  : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
-              }`}
+              className={`flex items-start gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${category === cat.value
+                ? 'bg-zinc-900 border-red-500/60 text-white shadow-sm'
+                : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                }`}
             >
               <input
                 type="radio"
@@ -610,6 +624,78 @@ export default function ArticleManager() {
               </div>
             </label>
           ))}
+        </div>
+
+        {/* Checklist: Artikel Populer & Top Artikel */}
+        <div className="pt-2.5 border-t border-zinc-800/80">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-semibold text-zinc-300 uppercase tracking-wide">
+              Penempatan Artikel Unggulan
+            </span>
+            <span className="text-[10px] text-zinc-500 font-mono">Opsional</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label
+              className={`flex items-center gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${isPopular
+                ? 'bg-zinc-900 border-amber-500/60 text-white shadow-sm'
+                : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                }`}
+            >
+              <input
+                type="checkbox"
+                checked={isPopular}
+                onChange={(e) => setIsPopular(e.target.checked)}
+                className="w-4 h-4 rounded accent-amber-500 cursor-pointer"
+              />
+              <div>
+                <div className="font-semibold text-zinc-100">Artikel Populer</div>
+                <div className="text-[11px] text-zinc-400 mt-0.5">
+                  Tampilkan di daftar Artikel Populer
+                </div>
+              </div>
+            </label>
+
+            <label
+              className={`flex items-center gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${isTop
+                ? 'bg-zinc-900 border-emerald-500/60 text-white shadow-sm'
+                : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                }`}
+            >
+              <input
+                type="checkbox"
+                checked={isTop}
+                onChange={(e) => setIsTop(e.target.checked)}
+                className="w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+              />
+              <div>
+                <div className="font-semibold text-zinc-100">Top Artikel</div>
+                <div className="text-[11px] text-zinc-400 mt-0.5">
+                  Tampilkan sebagai Top Artikel utama
+                </div>
+              </div>
+            </label>
+
+            <label
+              className={`flex items-center gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${
+                isTrending
+                  ? 'bg-zinc-900 border-sky-500/60 text-white shadow-sm'
+                  : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={isTrending}
+                onChange={(e) => setIsTrending(e.target.checked)}
+                className="w-4 h-4 rounded accent-sky-500 cursor-pointer"
+              />
+              <div>
+                <div className="font-semibold text-zinc-100">Now Trending</div>
+                <div className="text-[11px] text-zinc-400 mt-0.5">
+                  Tampilkan di daftar Now Trending
+                </div>
+              </div>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -1047,6 +1133,21 @@ export default function ArticleManager() {
                         {item.category && (
                           <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-red-950/50 text-red-300 border border-red-800/50">
                             {item.category.split(' - ')[0]}
+                          </span>
+                        )}
+                        {item.is_top && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-700/50">
+                            TOP ARTIKEL
+                          </span>
+                        )}
+                        {item.is_popular && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-950/50 text-amber-300 border border-amber-700/50">
+                            POPULER
+                          </span>
+                        )}
+                        {item.is_trending && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-950/50 text-sky-300 border border-sky-700/50">
+                            NOW TRENDING
                           </span>
                         )}
                         {item.keywords?.map((k, i) => (

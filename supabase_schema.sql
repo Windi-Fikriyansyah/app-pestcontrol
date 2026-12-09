@@ -38,6 +38,9 @@ create table if not exists public.articles (
   images text[] default '{}',
   status text not null default 'draft' check (status in ('draft', 'scheduled', 'published')),
   scheduled_at timestamp with time zone,
+  is_popular boolean default false,
+  is_top boolean default false,
+  is_trending boolean default false,
   views integer default 0,
   cta_clicks integer default 0,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
@@ -71,6 +74,11 @@ alter table public.articles add column if not exists scheduled_at timestamp with
 
 -- Tambahkan kolom category jika tabel articles sudah ada sebelumnya
 alter table public.articles add column if not exists category text default 'Residential - Edukasi & Perlindungan Hama Rumah Tinggal';
+
+-- Tambahkan kolom is_popular, is_top, dan is_trending jika tabel articles sudah ada sebelumnya
+alter table public.articles add column if not exists is_popular boolean default false;
+alter table public.articles add column if not exists is_top boolean default false;
+alter table public.articles add column if not exists is_trending boolean default false;
 
 -- ==========================================
 -- 3. Auto-Publish Artikel Terjadwal (pg_cron - Opsional)
