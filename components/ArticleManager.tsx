@@ -535,19 +535,19 @@ export default function ArticleManager() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto font-sans">
       {/* VECOS Top Subheader */}
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <div className="flex items-center gap-3">
           <div className="px-2.5 py-1 bg-red-600 text-white font-mono font-bold text-xs rounded tracking-wider uppercase">
             VECOS
           </div>
-          <h1 className="text-base font-semibold text-zinc-100 tracking-tight">
+          <h1 className="text-base font-semibold text-slate-900 tracking-tight">
             Article Dashboard & AI Generator
           </h1>
         </div>
         <div className="flex items-center gap-2">
           {editingId ? (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">
+              <span className="text-xs font-mono text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                 Mode Edit: {editingId}
               </span>
               <button
@@ -569,13 +569,13 @@ export default function ArticleManager() {
                   setUploadedImages([]);
                   setOriginalImages([]);
                 }}
-                className="text-xs text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-zinc-800 cursor-pointer"
+                className="text-xs text-slate-600 hover:text-slate-900 px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 border border-slate-200 cursor-pointer"
               >
                 Batal Edit
               </button>
             </div>
           ) : (
-            <span className="text-[11px] font-mono text-zinc-500">
+            <span className="text-[11px] font-mono text-slate-500">
               INTEGRATED OPENAI API • V3
             </span>
           )}
@@ -584,8 +584,8 @@ export default function ArticleManager() {
 
       {/* Notice Banner */}
       {apiNotice && (
-        <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-200 text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed">{apiNotice}</div>
         </div>
       )}
@@ -593,12 +593,12 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* KATEGORI ARTIKEL */}
       {/* ======================================================= */}
-      <div className="p-4 rounded-lg bg-[#111218] border border-zinc-800 space-y-2.5 shadow-sm">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2.5 shadow-xs">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+          <label className="text-xs font-semibold text-slate-800 uppercase tracking-wide">
             Kategori Artikel
           </label>
-          <span className="text-[11px] text-zinc-500 font-mono">Target Segmen</span>
+          <span className="text-[11px] text-slate-500 font-mono">Target Segmen</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -606,8 +606,8 @@ export default function ArticleManager() {
             <label
               key={cat.value}
               className={`flex items-start gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${category === cat.value
-                ? 'bg-zinc-900 border-red-500/60 text-white shadow-sm'
-                : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                ? 'bg-red-50/70 border-red-400 text-slate-900 shadow-xs'
+                : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                 }`}
             >
               <input
@@ -619,37 +619,37 @@ export default function ArticleManager() {
                 className="mt-0.5 accent-red-600 cursor-pointer"
               />
               <div>
-                <div className="font-semibold text-zinc-100">{cat.label}</div>
-                <div className="text-[11px] text-zinc-400 mt-0.5">{cat.description}</div>
+                <div className="font-semibold text-slate-900">{cat.label}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">{cat.description}</div>
               </div>
             </label>
           ))}
         </div>
 
         {/* Checklist: Artikel Populer & Top Artikel */}
-        <div className="pt-2.5 border-t border-zinc-800/80">
+        <div className="pt-2.5 border-t border-slate-200">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-semibold text-zinc-300 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-slate-700 uppercase tracking-wide">
               Penempatan Artikel Unggulan
             </span>
-            <span className="text-[10px] text-zinc-500 font-mono">Opsional</span>
+            <span className="text-[10px] text-slate-400 font-mono">Opsional</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label
               className={`flex items-center gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${isPopular
-                ? 'bg-zinc-900 border-amber-500/60 text-white shadow-sm'
-                : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                ? 'bg-amber-50/70 border-amber-400 text-slate-900 shadow-xs'
+                : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                 }`}
             >
               <input
                 type="checkbox"
                 checked={isPopular}
                 onChange={(e) => setIsPopular(e.target.checked)}
-                className="w-4 h-4 rounded accent-amber-500 cursor-pointer"
+                className="w-4 h-4 rounded accent-amber-600 cursor-pointer"
               />
               <div>
-                <div className="font-semibold text-zinc-100">Artikel Populer</div>
-                <div className="text-[11px] text-zinc-400 mt-0.5">
+                <div className="font-semibold text-slate-900">Artikel Populer</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
                   Tampilkan di daftar Artikel Populer
                 </div>
               </div>
@@ -657,19 +657,19 @@ export default function ArticleManager() {
 
             <label
               className={`flex items-center gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${isTop
-                ? 'bg-zinc-900 border-emerald-500/60 text-white shadow-sm'
-                : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                ? 'bg-emerald-50/70 border-emerald-400 text-slate-900 shadow-xs'
+                : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                 }`}
             >
               <input
                 type="checkbox"
                 checked={isTop}
                 onChange={(e) => setIsTop(e.target.checked)}
-                className="w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+                className="w-4 h-4 rounded accent-emerald-600 cursor-pointer"
               />
               <div>
-                <div className="font-semibold text-zinc-100">Top Artikel</div>
-                <div className="text-[11px] text-zinc-400 mt-0.5">
+                <div className="font-semibold text-slate-900">Top Artikel</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
                   Tampilkan sebagai Top Artikel utama
                 </div>
               </div>
@@ -678,19 +678,19 @@ export default function ArticleManager() {
             <label
               className={`flex items-center gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${
                 isTrending
-                  ? 'bg-zinc-900 border-sky-500/60 text-white shadow-sm'
-                  : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                  ? 'bg-sky-50/70 border-sky-400 text-slate-900 shadow-xs'
+                  : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
               }`}
             >
               <input
                 type="checkbox"
                 checked={isTrending}
                 onChange={(e) => setIsTrending(e.target.checked)}
-                className="w-4 h-4 rounded accent-sky-500 cursor-pointer"
+                className="w-4 h-4 rounded accent-sky-600 cursor-pointer"
               />
               <div>
-                <div className="font-semibold text-zinc-100">Now Trending</div>
-                <div className="text-[11px] text-zinc-400 mt-0.5">
+                <div className="font-semibold text-slate-900">Now Trending</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
                   Tampilkan di daftar Now Trending
                 </div>
               </div>
@@ -702,25 +702,25 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* STEP 1: MASUKAN KATA KUNCI */}
       {/* ======================================================= */}
-      <div className="p-4 rounded-lg bg-[#111218] border border-zinc-800 space-y-2.5 shadow-sm">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2.5 shadow-xs">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+          <label className="text-xs font-semibold text-slate-800 uppercase tracking-wide">
             Langkah 1: Masukan Kata Kunci
           </label>
-          <span className="text-[11px] text-zinc-500 font-mono">Kata Kunci Utama</span>
+          <span className="text-[11px] text-slate-500 font-mono">Kata Kunci Utama</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 p-2.5 bg-zinc-900/90 border border-zinc-800 rounded-md">
+        <div className="flex flex-wrap items-center gap-2 p-2.5 bg-slate-50 border border-slate-200 rounded-md">
           {keywords.map((kw, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-medium"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200 text-xs font-medium"
             >
               <span>{kw}</span>
               <button
                 type="button"
                 onClick={() => handleRemoveKeyword(idx)}
-                className="hover:text-red-400 cursor-pointer"
+                className="hover:text-red-600 cursor-pointer"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -739,12 +739,12 @@ export default function ArticleManager() {
                   handleAddKeyword();
                 }
               }}
-              className="w-full text-xs bg-transparent text-zinc-200 placeholder:text-zinc-600 focus:outline-none"
+              className="w-full text-xs bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             <button
               type="button"
               onClick={handleAddKeyword}
-              className="p-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer"
+              className="p-1 rounded bg-white hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -755,29 +755,29 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* STEP 2: PILIH IDE JUDUL (3 OPSI) */}
       {/* ======================================================= */}
-      <div className="p-4 rounded-lg bg-[#111218] border border-zinc-800 space-y-3 shadow-sm">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+          <label className="text-xs font-semibold text-slate-800 uppercase tracking-wide">
             Langkah 2: Pilih Ide Judul (3 Opsi)
           </label>
           <button
             type="button"
             onClick={handleGenerateTitles}
             disabled={isGeneratingTitles || keywords.length === 0}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-mono cursor-pointer disabled:opacity-50 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-mono cursor-pointer disabled:opacity-50 transition-colors"
           >
-            <Sparkles className={`w-3.5 h-3.5 ${isGeneratingTitles ? 'animate-spin text-amber-400' : 'text-amber-400'}`} />
+            <Sparkles className={`w-3.5 h-3.5 ${isGeneratingTitles ? 'animate-spin text-amber-600' : 'text-amber-600'}`} />
             <span>{isGeneratingTitles ? 'Meracik 3 ide judul...' : 'Dapatkan 3 Ide Judul (AI)'}</span>
           </button>
         </div>
 
         {titleOptions.length === 0 ? (
-          <div className="py-7 px-4 rounded-md border border-dashed border-zinc-800 bg-zinc-900/40 text-center space-y-2">
-            <Sparkles className="w-5 h-5 text-zinc-600 mx-auto" />
-            <p className="text-xs text-zinc-300 font-medium">Belum ada opsi ide judul</p>
-            <p className="text-[11px] text-zinc-500 max-w-md mx-auto leading-relaxed">
-              Masukkan kata kunci di <span className="text-zinc-400">Langkah 1</span> di atas, kemudian klik tombol{' '}
-              <span className="text-amber-400 font-mono font-medium">"Dapatkan 3 Ide Judul (AI)"</span> untuk menghasilkan 3 alternatif judul artikel.
+          <div className="py-7 px-4 rounded-md border border-dashed border-slate-300 bg-slate-50 text-center space-y-2">
+            <Sparkles className="w-5 h-5 text-slate-400 mx-auto" />
+            <p className="text-xs text-slate-700 font-medium">Belum ada opsi ide judul</p>
+            <p className="text-[11px] text-slate-500 max-w-md mx-auto leading-relaxed">
+              Masukkan kata kunci di <span className="text-slate-700 font-medium">Langkah 1</span> di atas, kemudian klik tombol{' '}
+              <span className="text-amber-700 font-mono font-medium">&quot;Dapatkan 3 Ide Judul (AI)&quot;</span> untuk menghasilkan 3 alternatif judul artikel.
             </p>
           </div>
         ) : (
@@ -786,8 +786,8 @@ export default function ArticleManager() {
               <label
                 key={idx}
                 className={`flex items-start gap-3 p-3 rounded border transition-colors cursor-pointer text-xs ${selectedTitle === title
-                  ? 'bg-zinc-900 border-red-500/60 text-white shadow-sm'
-                  : 'bg-zinc-900/50 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-300'
+                  ? 'bg-red-50/70 border-red-400 text-slate-900 shadow-xs'
+                  : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                   }`}
               >
                 <input
@@ -799,7 +799,7 @@ export default function ArticleManager() {
                   className="mt-0.5 accent-red-600 cursor-pointer"
                 />
                 <span className="leading-relaxed font-medium">
-                  <span className="font-mono text-zinc-500 mr-1.5">Option {idx + 1}:</span>
+                  <span className="font-mono text-slate-400 mr-1.5">Option {idx + 1}:</span>
                   {title}
                 </span>
               </label>
@@ -811,17 +811,17 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* STEP 3: EKSEKUSI "BUAT ARTIKEL" */}
       {/* ======================================================= */}
-      <div className="p-4 rounded-lg bg-[#111218] border border-zinc-800 space-y-2 shadow-sm">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2 shadow-xs">
         <div className="flex items-center justify-between">
-          <label className="block text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+          <label className="block text-xs font-semibold text-slate-800 uppercase tracking-wide">
             Langkah 3: Eksekusi
           </label>
           {selectedTitle ? (
-            <span className="text-[11px] font-mono text-emerald-400 truncate max-w-md">
+            <span className="text-[11px] font-mono text-emerald-700 truncate max-w-md">
               Judul terpilih: {selectedTitle}
             </span>
           ) : (
-            <span className="text-[11px] font-mono text-zinc-500">
+            <span className="text-[11px] font-mono text-slate-400">
               Pilih salah satu judul di Langkah 2
             </span>
           )}
@@ -831,7 +831,7 @@ export default function ArticleManager() {
           onClick={handleGenerateArticle}
           disabled={isGeneratingArticle || !selectedTitle}
           title={!selectedTitle ? 'Silakan pilih judul di Langkah 2 terlebih dahulu' : 'Eksekusi pembuatan artikel'}
-          className="w-full py-3 px-4 rounded bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 px-4 rounded bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isGeneratingArticle ? (
             <>
@@ -850,12 +850,12 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* UNGGAH GAMBAR SESUAI HEADLINE (MAKS. 3) */}
       {/* ======================================================= */}
-      <div className="p-4 rounded-lg bg-[#111218] border border-zinc-800 space-y-3 shadow-sm">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+          <label className="text-xs font-semibold text-slate-800 uppercase tracking-wide">
             Unggah Gambar Sesuai Headline (Maks. 3)
           </label>
-          <span className="text-[11px] text-zinc-500 font-mono">
+          <span className="text-[11px] text-slate-500 font-mono">
             {uploadedImages.length} / 3 Foto
           </span>
         </div>
@@ -873,7 +873,7 @@ export default function ArticleManager() {
           {uploadedImages.map((imgUrl, idx) => (
             <div
               key={idx}
-              className="relative aspect-video rounded-md overflow-hidden border border-zinc-700 group bg-black"
+              className="relative aspect-video rounded-md overflow-hidden border border-slate-200 group bg-slate-100"
             >
               <img
                 src={imgUrl}
@@ -897,16 +897,16 @@ export default function ArticleManager() {
               type="button"
               disabled={isUploadingImage}
               onClick={() => fileInputRef.current?.click()}
-              className="aspect-video rounded-md border border-dashed border-zinc-700 hover:border-zinc-500 bg-zinc-900/60 hover:bg-zinc-900 flex flex-col items-center justify-center gap-1.5 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="aspect-video rounded-md border border-dashed border-slate-300 hover:border-slate-500 bg-slate-50 hover:bg-slate-100 flex flex-col items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isUploadingImage ? (
                 <>
-                  <div className="w-5 h-5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
-                  <span className="text-xs font-mono text-emerald-400">Mengunggah ke R2...</span>
+                  <div className="w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+                  <span className="text-xs font-mono text-emerald-700">Mengunggah ke R2...</span>
                 </>
               ) : (
                 <>
-                  <Plus className="w-5 h-5 text-zinc-500" />
+                  <Plus className="w-5 h-5 text-slate-400" />
                   <span className="text-xs font-medium">Unggah Foto</span>
                 </>
               )}
@@ -924,7 +924,7 @@ export default function ArticleManager() {
                 ].slice(0, 3));
               }
             }}
-            className="aspect-video rounded-md border border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/80 flex flex-col items-center justify-center gap-1.5 text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer text-center px-2"
+            className="aspect-video rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 flex flex-col items-center justify-center gap-1.5 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer text-center px-2"
           >
             <ImageIcon className="w-4 h-4" />
             <span className="text-xs">Rekomendasi Gambar</span>
@@ -935,15 +935,15 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* EDITOR ISI ARTIKEL & AKSI DRAFT / JADWALKAN / PUBLISH */}
       {/* ======================================================= */}
-      <div className="rounded-lg bg-[#111218] border border-zinc-800 overflow-hidden shadow-sm">
+      <div className="rounded-lg bg-white border border-slate-200 overflow-hidden shadow-xs">
         {/* Editor Toolbar */}
-        <div className="px-4 py-2.5 bg-[#151720] border-b border-zinc-800 flex items-center justify-between text-zinc-400">
+        <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-slate-600">
           <div className="flex items-center gap-2 text-xs">
             <button
               type="button"
               onClick={() => execFormat('bold')}
               title="Bold"
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded cursor-pointer transition-colors"
+              className="p-1 hover:text-slate-900 hover:bg-slate-200 rounded cursor-pointer transition-colors"
             >
               <Bold className="w-3.5 h-3.5" />
             </button>
@@ -951,7 +951,7 @@ export default function ArticleManager() {
               type="button"
               onClick={() => execFormat('italic')}
               title="Italic"
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded cursor-pointer transition-colors"
+              className="p-1 hover:text-slate-900 hover:bg-slate-200 rounded cursor-pointer transition-colors"
             >
               <Italic className="w-3.5 h-3.5" />
             </button>
@@ -959,11 +959,11 @@ export default function ArticleManager() {
               type="button"
               onClick={() => execFormat('underline')}
               title="Underline"
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded cursor-pointer transition-colors"
+              className="p-1 hover:text-slate-900 hover:bg-slate-200 rounded cursor-pointer transition-colors"
             >
               <Underline className="w-3.5 h-3.5" />
             </button>
-            <span className="text-zinc-700">|</span>
+            <span className="text-slate-300">|</span>
             <button
               type="button"
               onClick={() => {
@@ -971,7 +971,7 @@ export default function ArticleManager() {
                 if (url) execFormat('createLink', url);
               }}
               title="Link"
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded cursor-pointer transition-colors"
+              className="p-1 hover:text-slate-900 hover:bg-slate-200 rounded cursor-pointer transition-colors"
             >
               <LinkIcon className="w-3.5 h-3.5" />
             </button>
@@ -979,20 +979,20 @@ export default function ArticleManager() {
               type="button"
               onClick={() => execFormat('insertUnorderedList')}
               title="List"
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded cursor-pointer transition-colors"
+              className="p-1 hover:text-slate-900 hover:bg-slate-200 rounded cursor-pointer transition-colors"
             >
               <List className="w-3.5 h-3.5" />
             </button>
           </div>
-          <span className="text-[11px] font-mono text-zinc-500">
+          <span className="text-[11px] font-mono text-slate-500">
             {articleContent.replace(/<[^>]*>/g, '').length} Karakter
           </span>
         </div>
 
         {/* Rich Text Editor Area */}
-        <div className="p-4 relative">
+        <div className="p-4 relative bg-white">
           {!articleContent && (
-            <div className="pointer-events-none absolute top-4 left-4 right-4 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            <div className="pointer-events-none absolute top-4 left-4 right-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
               Isi artikel akan otomatis muncul di sini setelah Anda mengklik &apos;Buat Artikel&apos; di atas. Anda juga dapat mengeditnya secara bebas...
             </div>
           )}
@@ -1001,22 +1001,22 @@ export default function ArticleManager() {
             contentEditable
             suppressContentEditableWarning
             onInput={(e) => setArticleContent(e.currentTarget.innerHTML)}
-            className="w-full min-h-[240px] max-h-[500px] overflow-y-auto bg-transparent text-zinc-100 text-xs sm:text-sm leading-relaxed focus:outline-none font-sans [&_strong]:font-bold [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-5"
+            className="w-full min-h-[240px] max-h-[500px] overflow-y-auto bg-transparent text-slate-900 text-xs sm:text-sm leading-relaxed focus:outline-none font-sans [&_strong]:font-bold [&_strong]:text-slate-950 [&_ul]:list-disc [&_ul]:pl-5"
           />
 
           {/* WhatsApp Floating Indicator */}
-          <div className="absolute right-6 bottom-4 p-2 rounded-full bg-emerald-600 text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform cursor-pointer" title="Preview Tombol CTA WhatsApp">
+          <div className="absolute right-6 bottom-4 p-2 rounded-full bg-emerald-600 text-white shadow-md flex items-center justify-center hover:scale-105 transition-transform cursor-pointer" title="Preview Tombol CTA WhatsApp">
             <MessageSquare className="w-4 h-4" />
           </div>
         </div>
 
         {/* Action Buttons: Draft, Jadwalkan, Publish */}
-        <div className="p-3 bg-[#151720] border-t border-zinc-800 flex items-center justify-end gap-2 text-xs font-medium">
+        <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 text-xs font-medium">
           <button
             type="button"
             disabled={isSaving}
             onClick={() => handleSaveArticle('draft')}
-            className="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer transition-colors disabled:opacity-50"
           >
             Draft
           </button>
@@ -1024,7 +1024,7 @@ export default function ArticleManager() {
             type="button"
             disabled={isSaving}
             onClick={handleOpenScheduleModal}
-            className="px-4 py-2 rounded bg-sky-600 hover:bg-sky-500 text-white cursor-pointer transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded bg-sky-600 hover:bg-sky-700 text-white cursor-pointer transition-colors disabled:opacity-50"
           >
             Jadwalkan
           </button>
@@ -1032,7 +1032,7 @@ export default function ArticleManager() {
             type="button"
             disabled={isSaving}
             onClick={() => handleSaveArticle('published')}
-            className="px-4 py-2 rounded bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-semibold cursor-pointer transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer transition-colors disabled:opacity-50"
           >
             {isSaving ? 'Menyimpan...' : 'Publish'}
           </button>
@@ -1042,41 +1042,41 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* LAPORAN STATISTIK & KLIK CTA */}
       {/* ======================================================= */}
-      <div className="p-5 rounded-lg bg-[#111218] border border-zinc-800 shadow-sm space-y-4">
+      <div className="p-5 rounded-lg bg-white border border-slate-200 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold text-zinc-200 uppercase tracking-wide">
+          <h2 className="text-xs font-semibold text-slate-800 uppercase tracking-wide">
             Laporan Statistik & Klik CTA
           </h2>
-          <div className="flex items-center gap-3 text-[11px] font-mono text-zinc-500">
+          <div className="flex items-center gap-3 text-[11px] font-mono text-slate-500">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-sky-400" />
+              <span className="w-2 h-2 rounded-full bg-sky-500" />
               Pengunjung Artikel
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               Klik CTA
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-          <div className="p-3 rounded bg-zinc-900/80 border border-zinc-800">
-            <span className="text-[11px] font-mono text-zinc-500 uppercase">Total Pembaca</span>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-white mt-1">
+          <div className="p-3 rounded bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-mono text-slate-500 uppercase">Total Pembaca</span>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 mt-1">
               {totalViews.toLocaleString('id-ID')}
             </div>
           </div>
 
-          <div className="p-3 rounded bg-zinc-900/80 border border-zinc-800">
-            <span className="text-[11px] font-mono text-zinc-500 uppercase">Klik CTA (WhatsApp)</span>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-400 mt-1">
+          <div className="p-3 rounded bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-mono text-slate-500 uppercase">Klik CTA (WhatsApp)</span>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-600 mt-1">
               {totalCta.toLocaleString('id-ID')}
             </div>
           </div>
 
-          <div className="p-3 rounded bg-zinc-900/80 border border-zinc-800">
-            <span className="text-[11px] font-mono text-zinc-500 uppercase">Rasio Konversi</span>
-            <div className="text-xl sm:text-2xl font-bold font-mono text-sky-400 mt-1">
+          <div className="p-3 rounded bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-mono text-slate-500 uppercase">Rasio Konversi</span>
+            <div className="text-xl sm:text-2xl font-bold font-mono text-sky-600 mt-1">
               {conversionRate}
             </div>
           </div>
@@ -1086,22 +1086,22 @@ export default function ArticleManager() {
       {/* ======================================================= */}
       {/* DATATABLE ARTIKEL (CRUD) */}
       {/* ======================================================= */}
-      <div className="rounded-lg bg-[#111218] border border-zinc-800 overflow-hidden shadow-sm">
-        <div className="p-3.5 bg-[#151720] border-b border-zinc-800 flex items-center justify-between">
+      <div className="rounded-lg bg-white border border-slate-200 overflow-hidden shadow-xs">
+        <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-red-500" />
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">
+            <FileText className="w-4 h-4 text-red-600" />
+            <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-wider font-mono">
               Database Artikel & Konten SEO
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-zinc-500">
+          <span className="text-[11px] font-mono text-slate-500">
             {articles.length} Rekaman
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#181a24] border-b border-zinc-800 text-zinc-400 font-mono text-[11px] uppercase">
+            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-mono text-[11px] uppercase">
               <tr>
                 <th className="py-3 px-4">Judul Artikel</th>
                 <th className="py-3 px-4 text-center">Status</th>
@@ -1110,50 +1110,50 @@ export default function ArticleManager() {
                 <th className="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-slate-200">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-zinc-500 font-mono">
+                  <td colSpan={5} className="py-8 text-center text-slate-500 font-mono">
                     Memuat data artikel dari Supabase...
                   </td>
                 </tr>
               ) : articles.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-zinc-500 font-mono">
+                  <td colSpan={5} className="py-8 text-center text-slate-500 font-mono">
                     Belum ada artikel. Silakan buat artikel pertama menggunakan wizard di atas.
                   </td>
                 </tr>
               ) : (
                 articles.map((item) => (
-                  <tr key={item.id} className="hover:bg-zinc-900/50 transition-colors">
+                  <tr key={item.id} className="hover:bg-slate-50 transition-colors">
                     {/* Title & keywords */}
                     <td className="py-3.5 px-4">
-                      <div className="font-medium text-zinc-200 line-clamp-1">{item.title}</div>
+                      <div className="font-medium text-slate-900 line-clamp-1">{item.title}</div>
                       <div className="flex flex-wrap items-center gap-1.5 mt-1">
                         {item.category && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-red-950/50 text-red-300 border border-red-800/50">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-red-50 text-red-700 border border-red-200">
                             {item.category.split(' - ')[0]}
                           </span>
                         )}
                         {item.is_top && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-700/50">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
                             TOP ARTIKEL
                           </span>
                         )}
                         {item.is_popular && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-950/50 text-amber-300 border border-amber-700/50">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200">
                             POPULER
                           </span>
                         )}
                         {item.is_trending && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-950/50 text-sky-300 border border-sky-700/50">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 border border-sky-200">
                             NOW TRENDING
                           </span>
                         )}
                         {item.keywords?.map((k, i) => (
                           <span
                             key={i}
-                            className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 border border-zinc-700/60"
+                            className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 border border-slate-200"
                           >
                             #{k}
                           </span>
@@ -1165,16 +1165,16 @@ export default function ArticleManager() {
                     <td className="py-3.5 px-4 text-center">
                       <span
                         className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono uppercase ${item.status === 'published'
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : item.status === 'scheduled'
-                            ? 'bg-sky-500/10 text-sky-400 border border-sky-500/30'
-                            : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
+                            ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                            : 'bg-slate-100 text-slate-600 border border-slate-200'
                           }`}
                       >
                         {item.status}
                       </span>
                       {item.status === 'scheduled' && item.scheduled_at && (
-                        <div className="text-[10px] font-mono text-zinc-500 mt-1">
+                        <div className="text-[10px] font-mono text-slate-500 mt-1">
                           {new Date(item.scheduled_at).toLocaleString('id-ID', {
                             day: '2-digit',
                             month: 'short',
@@ -1187,12 +1187,12 @@ export default function ArticleManager() {
                     </td>
 
                     {/* Views */}
-                    <td className="py-3.5 px-4 text-right font-mono text-zinc-300">
+                    <td className="py-3.5 px-4 text-right font-mono text-slate-700">
                       {(item.views || 0).toLocaleString('id-ID')}
                     </td>
 
                     {/* CTA Clicks */}
-                    <td className="py-3.5 px-4 text-right font-mono text-emerald-400">
+                    <td className="py-3.5 px-4 text-right font-mono text-emerald-600">
                       {(item.cta_clicks || 0).toLocaleString('id-ID')}
                     </td>
 
@@ -1202,17 +1202,17 @@ export default function ArticleManager() {
                         <button
                           type="button"
                           onClick={() => handleEditClick(item)}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-mono transition-colors cursor-pointer"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-mono transition-colors cursor-pointer"
                         >
-                          <Edit3 className="w-3 h-3 text-sky-400" />
+                          <Edit3 className="w-3 h-3 text-sky-600" />
                           <span>Edit</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteClick(item.id)}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded bg-red-600/20 hover:bg-red-600/40 text-red-300 text-xs font-mono border border-red-500/30 transition-colors cursor-pointer"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 text-xs font-mono border border-red-200 transition-colors cursor-pointer"
                         >
-                          <Trash2 className="w-3 h-3 text-red-400" />
+                          <Trash2 className="w-3 h-3 text-red-600" />
                           <span>Hapus</span>
                         </button>
                       </div>
@@ -1229,17 +1229,17 @@ export default function ArticleManager() {
       {/* MODAL: JADWALKAN PUBLISH ARTIKEL */}
       {/* ======================================================= */}
       {showScheduleModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#12131a] border border-zinc-700 w-full max-w-md rounded-lg shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 w-full max-w-md rounded-lg shadow-xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-sky-400" />
-                <h2 className="text-sm font-semibold text-white">Jadwalkan Publish Artikel</h2>
+                <Clock className="w-4 h-4 text-sky-600" />
+                <h2 className="text-sm font-semibold text-slate-900">Jadwalkan Publish Artikel</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setShowScheduleModal(false)}
-                className="text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer"
+                className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1256,11 +1256,11 @@ export default function ArticleManager() {
               className="p-5 space-y-4 text-xs"
             >
               <div>
-                <p className="text-zinc-400 mb-2 leading-relaxed">
+                <p className="text-slate-600 mb-2 leading-relaxed">
                   Pilih tanggal dan jam kapan artikel ini akan otomatis berstatus{' '}
-                  <span className="text-emerald-400 font-mono">published</span>:
+                  <span className="text-emerald-700 font-mono font-medium">published</span>:
                 </p>
-                <label className="block text-zinc-400 font-mono text-[11px] uppercase mb-1.5">
+                <label className="block text-slate-600 font-mono text-[11px] uppercase mb-1.5">
                   Tanggal & Jam Publish
                 </label>
                 <input
@@ -1268,22 +1268,22 @@ export default function ArticleManager() {
                   required
                   value={scheduledDateTime}
                   onChange={(e) => setScheduledDateTime(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-800 rounded text-zinc-100 focus:outline-none focus:border-sky-500 font-mono"
+                  className="w-full px-3 py-2.5 bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-sky-600 font-mono"
                 />
               </div>
 
-              <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowScheduleModal(false)}
-                  className="px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs cursor-pointer"
+                  className="px-3 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving || !scheduledDateTime}
-                  className="px-4 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-medium font-mono text-xs cursor-pointer disabled:opacity-50"
+                  className="px-4 py-1.5 rounded bg-sky-600 hover:bg-sky-700 text-white font-medium font-mono text-xs cursor-pointer disabled:opacity-50"
                 >
                   {isSaving ? 'Menyimpan...' : 'Simpan Jadwal'}
                 </button>

@@ -74,38 +74,38 @@ export default function ChangePasswordForm({ userEmail }: ChangePasswordFormProp
   return (
     <div className="max-w-xl mx-auto space-y-6 font-sans">
       {/* Header */}
-      <div className="border-b border-zinc-800 pb-4 flex items-center justify-between">
+      <div className="border-b border-slate-200 pb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400">
+          <div className="w-9 h-9 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
             <KeyRound className="w-4 h-4" />
           </div>
           <div>
-            <h1 className="text-base font-semibold text-zinc-100 tracking-tight">
+            <h1 className="text-base font-semibold text-slate-900 tracking-tight">
               Ubah Password Akun
             </h1>
-            <p className="text-xs text-zinc-400 font-mono">
+            <p className="text-xs text-slate-500 font-mono">
               {userEmail || 'Operator Terautentikasi'}
             </p>
           </div>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
           <ShieldCheck className="w-3 h-3" />
           SUPABASE AUTH
         </span>
       </div>
 
       {/* Card Form */}
-      <div className="p-6 rounded-lg bg-[#111218] border border-zinc-800 space-y-5 shadow-sm">
+      <div className="p-6 rounded-lg bg-white border border-slate-200 space-y-5 shadow-sm">
         {errorMsg && (
-          <div className="p-3.5 rounded-md border border-red-500/30 bg-red-500/10 text-red-200 text-xs flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-md border border-red-200 bg-red-50 text-red-800 text-xs flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-200 text-xs flex items-start gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -114,12 +114,12 @@ export default function ChangePasswordForm({ userEmail }: ChangePasswordFormProp
           <div>
             <label
               htmlFor="new-password"
-              className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+              className="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5"
             >
               Password Baru
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                 <Lock className="h-4 w-4" />
               </div>
               <input
@@ -131,12 +131,12 @@ export default function ChangePasswordForm({ userEmail }: ChangePasswordFormProp
                 placeholder="Minimal 6 karakter"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full pl-9 pr-10 py-2.5 text-sm bg-zinc-900/90 border border-zinc-800 rounded-md text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition-colors"
+                className="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowNewPassword(!showNewPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
                 tabIndex={-1}
                 aria-label="Toggle password visibility"
               >
@@ -148,12 +148,12 @@ export default function ChangePasswordForm({ userEmail }: ChangePasswordFormProp
           <div>
             <label
               htmlFor="confirm-password"
-              className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+              className="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5"
             >
               Konfirmasi Password Baru
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                 <Lock className="h-4 w-4" />
               </div>
               <input
@@ -165,12 +165,12 @@ export default function ChangePasswordForm({ userEmail }: ChangePasswordFormProp
                 placeholder="Ulangi password baru"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full pl-9 pr-10 py-2.5 text-sm bg-zinc-900/90 border border-zinc-800 rounded-md text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition-colors"
+                className="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
                 tabIndex={-1}
                 aria-label="Toggle confirm password visibility"
               >
@@ -183,11 +183,11 @@ export default function ChangePasswordForm({ userEmail }: ChangePasswordFormProp
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs font-mono uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]"
+              className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs font-mono uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]"
             >
               {loading ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   <span>Menyimpan Password...</span>
                 </>
               ) : (

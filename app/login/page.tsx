@@ -51,12 +51,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 flex flex-col justify-between selection:bg-zinc-800 selection:text-emerald-400 font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900 font-sans">
       {/* Top utility bar */}
-      <header className="border-b border-zinc-800/80 px-6 py-4 flex items-center justify-between text-xs tracking-wider text-zinc-400">
+      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between text-xs tracking-wider text-slate-500">
         <div className="flex items-center gap-2.5">
-          <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="font-mono font-medium text-zinc-300 tracking-widest uppercase">
+          <div className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+          <span className="font-mono font-semibold text-slate-800 tracking-widest uppercase">
             PESTCONTROL
           </span>
         </div>
@@ -65,13 +65,13 @@ export default function LoginPage() {
 
       {/* Main Login Area */}
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-[420px]">
+        <div className="w-full max-w-[420px] bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
           {/* Logo / System identifier */}
-          <div className="mb-8">
-            <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-zinc-900 border border-zinc-700/60 text-zinc-200 mb-4 shadow-inner">
-              <ShieldAlert className="w-5 h-5 text-emerald-400" />
+          <div className="mb-7">
+            <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 mb-4">
+              <ShieldAlert className="w-5 h-5 text-emerald-600" />
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-white">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               Sistem Pengendalian Hama
             </h1>
 
@@ -79,12 +79,12 @@ export default function LoginPage() {
 
           {/* Missing Env Banner */}
           {!isConfigured && (
-            <div className="mb-6 p-3.5 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-200 text-xs flex items-start gap-2.5 leading-relaxed">
-              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="mb-6 p-3.5 rounded-md border border-amber-300 bg-amber-50 text-amber-900 text-xs flex items-start gap-2.5 leading-relaxed">
+              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-amber-300">Konfigurasi Supabase Belum Terpasang</p>
-                <p className="text-zinc-400 mt-1">
-                  Variabel <code className="text-amber-200 bg-black/40 px-1 py-0.5 rounded font-mono">NEXT_PUBLIC_SUPABASE_URL</code> dan <code className="text-amber-200 bg-black/40 px-1 py-0.5 rounded font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> di <code className="text-amber-200 bg-black/40 px-1 py-0.5 rounded font-mono">.env.local</code> masih kosong. Silakan lengkapi agar login dapat tersambung langsung ke database Anda.
+                <p className="font-medium text-amber-900">Konfigurasi Supabase Belum Terpasang</p>
+                <p className="text-amber-800 mt-1">
+                  Variabel <code className="text-amber-900 bg-amber-100 px-1 py-0.5 rounded font-mono">NEXT_PUBLIC_SUPABASE_URL</code> dan <code className="text-amber-900 bg-amber-100 px-1 py-0.5 rounded font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> di <code className="text-amber-900 bg-amber-100 px-1 py-0.5 rounded font-mono">.env.local</code> masih kosong. Silakan lengkapi agar login dapat tersambung langsung ke database Anda.
                 </p>
               </div>
             </div>
@@ -92,8 +92,8 @@ export default function LoginPage() {
 
           {/* Error Banner */}
           {errorMsg && (
-            <div className="mb-5 p-3.5 rounded-md border border-red-500/30 bg-red-500/10 text-red-200 text-xs flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="mb-5 p-3.5 rounded-md border border-red-200 bg-red-50 text-red-800 text-xs flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -103,12 +103,12 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                className="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5"
               >
                 Email Petugas
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
@@ -119,7 +119,7 @@ export default function LoginPage() {
                   placeholder="operator@pestcontrol.id"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 text-sm bg-zinc-900/90 border border-zinc-800 rounded-md text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition-colors"
+                  className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors"
                 />
               </div>
             </div>
@@ -127,12 +127,12 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5"
+                className="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5"
               >
                 Kata Sandi
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -143,12 +143,12 @@ export default function LoginPage() {
                   placeholder="••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-10 py-2.5 text-sm bg-zinc-900/90 border border-zinc-800 rounded-md text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 transition-colors"
+                  className="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
                   tabIndex={-1}
                   aria-label="Toggle password visibility"
                 >
@@ -160,11 +160,11 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-2.5 px-4 bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-sm rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm active:scale-[0.99]"
+              className="w-full mt-2 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm active:scale-[0.99]"
             >
               {loading ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   <span>Memverifikasi kredensial...</span>
                 </>
               ) : (
@@ -177,14 +177,14 @@ export default function LoginPage() {
           </form>
 
           {/* Notice: Explicitly NO REGISTER link per user instruction */}
-          <div className="mt-8 pt-6 border-t border-zinc-900 text-center">
+          <div className="mt-8 pt-6 border-t border-slate-200 text-center">
 
           </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800/80 px-6 py-3 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-zinc-500 gap-2">
+      <footer className="bg-white border-t border-slate-200 px-6 py-3 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-slate-500 gap-2">
         <span>PEST MANAGEMENT CONTROL SYSTEM</span>
         <span>AUTHENTICATION INTEGRATED</span>
       </footer>
