@@ -247,28 +247,18 @@ export default function DashboardPage() {
       >
         {/* Top: Brand & System Header */}
         <div>
-          <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-                <ShieldAlert className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-xs tracking-tight text-slate-900 uppercase">PESTCONTROL</span>
-                  <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    v2.4
-                  </span>
-                </div>
-                <p className="text-[10px] text-slate-500 font-mono tracking-wider">
-                  BIOSECURITY CONSOLE
-                </p>
-              </div>
+          <div className="h-16 bg-[#c81e24] border-b border-red-800/30 px-5 flex items-center justify-between">
+            <div className="flex-1 flex items-center justify-center md:justify-start">
+              <span className="font-sans font-extrabold text-2xl tracking-[0.12em] text-white uppercase select-none leading-none">
+                VECOS
+              </span>
             </div>
 
             {/* Mobile Close Button */}
             <button
               onClick={() => setIsSidebarOpen(false)}
-              className="md:hidden text-slate-500 hover:text-slate-900 p-1"
+              className="md:hidden text-white/80 hover:text-white p-1"
+              aria-label="Tutup sidebar"
             >
               <X className="w-4 h-4" />
             </button>
