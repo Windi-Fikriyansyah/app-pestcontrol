@@ -26,6 +26,7 @@ import {
   List,
   AlertCircle,
   MessageSquare,
+  Search,
 } from 'lucide-react';
 
 function formatMarkdownToHtml(text: string): string {
@@ -89,6 +90,9 @@ export default function ArticleManager() {
   // Schedule modal states
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [scheduledDateTime, setScheduledDateTime] = useState('');
+
+  // Table search state
+  const [searchQuery, setSearchQuery] = useState('');
 
   function toLocalDatetimeInput(date: Date): string {
     const pad = (n: number) => String(n).padStart(2, '0');
@@ -531,6 +535,18 @@ export default function ArticleManager() {
   const totalViews = articles.reduce((acc, curr) => acc + (curr.views || 0), 0);
   const totalCta = articles.reduce((acc, curr) => acc + (curr.cta_clicks || 0), 0);
   const conversionRate = totalViews > 0 ? ((totalCta / totalViews) * 100).toFixed(1) + '%' : '0.0%';
+
+  // Filtered articles for DataTable search
+  const filteredArticles = articles.filter((item) => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      item.title.toLowerCase().includes(q) ||
+      (item.category || '').toLowerCase().includes(q) ||
+      item.status.toLowerCase().includes(q) ||
+      (item.keywords || []).some((k) => k.toLowerCase().includes(q))
+    );
+  });
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto font-sans">
@@ -1087,16 +1103,40 @@ export default function ArticleManager() {
       {/* DATATABLE ARTIKEL (CRUD) */}
       {/* ======================================================= */}
       <div className="rounded-lg bg-white border border-slate-200 overflow-hidden shadow-xs">
-        <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-red-600" />
             <h3 className="text-xs font-semibold text-slate-800 uppercase tracking-wider font-mono">
               Database Artikel & Konten SEO
             </h3>
           </div>
-          <span className="text-[11px] font-mono text-slate-500">
-            {articles.length} Rekaman
-          </span>
+          <div className="flex items-center gap-3">
+            <div className="relative flex-1 sm:w-64">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Cari judul, kategori, kata kunci..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-8 pr-7 py-1.5 text-xs bg-white border border-slate-200 rounded-md text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400 transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label="Hapus pencarian"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            <span className="text-[11px] font-mono text-slate-500 shrink-0">
+              {searchQuery.trim()
+                ? `${filteredArticles.length} / ${articles.length} Rekaman`
+                : `${articles.length} Rekaman`}
+            </span>
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -1117,14 +1157,16 @@ export default function ArticleManager() {
                     Memuat data artikel dari Supabase...
                   </td>
                 </tr>
-              ) : articles.length === 0 ? (
+              ) : filteredArticles.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-slate-500 font-mono">
-                    Belum ada artikel. Silakan buat artikel pertama menggunakan wizard di atas.
+                    {searchQuery.trim()
+                      ? `Tidak ada artikel yang cocok dengan pencarian "${searchQuery}".`
+                      : 'Belum ada artikel. Silakan buat artikel pertama menggunakan wizard di atas.'}
                   </td>
                 </tr>
               ) : (
-                articles.map((item) => (
+                filteredArticles.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50 transition-colors">
                     {/* Title & keywords */}
                     <td className="py-3.5 px-4">
