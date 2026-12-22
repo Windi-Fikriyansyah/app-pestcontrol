@@ -7,8 +7,9 @@ export function getR2Config() {
   const bucketName = process.env.R2_BUCKET_NAME?.trim() || '';
   const publicUrl = (process.env.R2_PUBLIC_URL?.trim() || '').replace(/\/+$/, '');
 
+  // R2_PUBLIC_URL bersifat opsional karena gambar disajikan lewat /api/r2/image
   const isConfigured = Boolean(
-    accountId && accessKeyId && secretAccessKey && bucketName && publicUrl
+    accountId && accessKeyId && secretAccessKey && bucketName
   );
 
   return {
@@ -34,13 +35,36 @@ export function createR2Client() {
   });
 }
 
-export function extractR2KeyFromUrl(url: string, publicUrl: string): string | null {
-  if (!url || !publicUrl) return null;
-  const cleanPublicUrl = publicUrl.replace(/\/+$/, '');
-  if (!url.startsWith(cleanPublicUrl + '/')) return null;
+export function extractR2KeyFromUrl(url: string, publicUrl?: string): string | null {
+  if (!url) return null;
 
-  const key = url.slice(cleanPublicUrl.length + 1).split('?')[0];
-  return key || null;
+  // Format 1: Proxy internal (/api/r2/image?key=articles/...)
+  if (url.includes('/api/r2/image')) {
+    try {
+      const parsed = new URL(url, 'http://localhost');
+      const key = parsed.searchParams.get('key');
+      if (key) return key;
+    } catch {
+      // Abaikan jika gagal parse
+    }
+  }
+
+  // Format 2: URL publik R2 (jika sebelumnya pernah tersimpan memakai R2_PUBLIC_URL)
+  if (publicUrl) {
+    const cleanPublicUrl = publicUrl.replace(/\/+$/, '');
+    if (url.startsWith(cleanPublicUrl + '/')) {
+      const key = url.slice(cleanPublicUrl.length + 1).split('?')[0];
+      return key || null;
+    }
+  }
+
+  // Format 3: Fallback jika URL mengandung path /articles/...
+  const match = url.match(/\/(articles\/[^?#]+)/);
+  if (match && match[1]) {
+    return decodeURIComponent(match[1]);
+  }
+
+  return null;
 }
 
 export async function deleteR2ImagesByUrls(urls: string[]): Promise<number> {

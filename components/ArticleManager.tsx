@@ -895,6 +895,12 @@ export default function ArticleManager() {
                 src={imgUrl}
                 alt={`Headline image ${idx + 1}`}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (target.dataset.fallbackApplied) return;
+                  target.dataset.fallbackApplied = 'true';
+                  target.src = `/api/r2/image?url=${encodeURIComponent(imgUrl)}`;
+                }}
               />
               <button
                 type="button"

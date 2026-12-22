@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'Konfigurasi Cloudflare R2 belum lengkap di .env.local (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, R2_PUBLIC_URL).',
+            'Konfigurasi Cloudflare R2 belum lengkap di .env.local (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME).',
         },
         { status: 500 }
       );
@@ -58,7 +58,8 @@ export async function POST(request: Request) {
       })
     );
 
-    const url = `${config.publicUrl}/${key}`;
+    // Gunakan endpoint proxy internal agar tidak bergantung pada R2_PUBLIC_URL / domain publik Cloudflare
+    const url = `/api/r2/image?key=${encodeURIComponent(key)}`;
     return NextResponse.json({ url, key });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Gagal mengunggah gambar ke Cloudflare R2';
