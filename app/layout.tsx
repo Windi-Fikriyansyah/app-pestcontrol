@@ -4,6 +4,11 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'PESTCONTROL — Biosecurity & Pest Control Dispatch',
   description: 'Enterprise Pest Control Management & Inspection Platform',
+  icons: {
+    icon: '/icon.png',
+    shortcut: '/icon.png',
+    apple: '/icon.png',
+  },
 };
 
 export default function RootLayout({

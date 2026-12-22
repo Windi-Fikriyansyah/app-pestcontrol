@@ -53,12 +53,19 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900 font-sans">
       {/* Top utility bar */}
-      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between text-xs tracking-wider text-slate-500">
-        <div className="flex items-center gap-2.5">
-          <div className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-          <span className="font-mono font-semibold text-slate-800 tracking-widest uppercase">
-            PESTCONTROL
-          </span>
+      <header className="h-14 bg-white border-b border-slate-200 pr-6 flex items-center justify-between text-xs tracking-wider text-slate-500">
+        <div className="h-full flex items-center gap-4">
+          <div className="h-full bg-[#c81e24] px-5 flex items-center">
+            <span className="font-sans font-extrabold text-xl tracking-[0.12em] text-white uppercase select-none leading-none">
+              VECOS
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <div className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+            <span className="font-mono font-semibold text-slate-800 tracking-widest uppercase">
+              PESTCONTROL
+            </span>
+          </div>
         </div>
 
       </header>
@@ -68,8 +75,10 @@ export default function LoginPage() {
         <div className="w-full max-w-[420px] bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
           {/* Logo / System identifier */}
           <div className="mb-7">
-            <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 mb-4">
-              <ShieldAlert className="w-5 h-5 text-emerald-600" />
+            <div className="mb-3">
+              <span className="font-sans font-extrabold text-2xl tracking-[0.12em] text-[#c81e24] uppercase select-none leading-none">
+                VECOS
+              </span>
             </div>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               Sistem Pengendalian Hama
